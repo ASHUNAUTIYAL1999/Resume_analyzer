@@ -8,3 +8,14 @@ class Resume(models.Model):
 
     def __str__(self):
         return self.name
+    
+class ResumeAnalysis(models.Model):
+    resume=models.OneToOneField(Resume,on_delete=models.CASCADE,related_name="analysis")
+    ats_score=models.IntegerField()
+    strength=models.JSONField()
+    missin_skills=models.JSONField()
+    suggestions=models.JSONField()
+    created_at=models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Analysis{self.resume.id}"
