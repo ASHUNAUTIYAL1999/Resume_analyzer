@@ -37,3 +37,29 @@ def analyze_resume_with_ai(resume_text):
         input=prompt
     )
     return json.loads(response.output_text)
+
+def match_resume_with_job(resume_text,job_description):
+    prompt=f"""
+    You are a senior technical recruiter.
+    Compare the resume with the job description.
+    Return only valid JSON.
+
+    Required format:
+
+    {{
+    "match_score": 0,
+    "matching_skills": [],
+    "missing_skills": [],
+    "recommendations": []
+    }}
+    
+    Resume:{resume_text}
+    Job Description: {job_description}
+    """
+
+    response=client.responses.create(
+        model="gpt-5",
+        input=prompt
+    )
+
+    return json.loads(response.output_text)
